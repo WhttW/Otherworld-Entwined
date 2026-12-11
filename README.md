@@ -1,6 +1,6 @@
 # Otherworld-Entwined
 
-# Ren'Py 8 成人向双系统 RPG 框架设计文档
+# Ren'Py 8 异世界冒险 RPG 框架设计文档
 
 ## 1. 项目概述与技术规范
 * **引擎版本**：Ren'Py 8.x（Python 3 环境）
