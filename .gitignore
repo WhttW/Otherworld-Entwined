@@ -1,0 +1,11 @@
+game/cache/
+game/saves/
+game/*.rpyc
+game/scripts/*.rpyc
+tests/screenshots/
+*.rpyb
+log.txt
+traceback.txt
+errors.txt
+# 本机自动记录的 Ren'Py SDK 路径（换机不继承）
+sdk_path.txt
