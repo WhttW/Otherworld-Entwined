@@ -1,0 +1,291 @@
+{
+ "characters/chief/images/char_village_chief.png": {
+  "kind": "portrait",
+  "canvas": [
+   1080,
+   1440
+  ],
+  "bbox": [
+   235,
+   127,
+   845,
+   1394
+  ],
+  "scale": 1.0,
+  "target": [
+   235,
+   127,
+   610,
+   1267
+  ],
+  "ok": true
+ },
+ "characters/elin/images/avatar.png": {
+  "kind": "avatar",
+  "canvas": [
+   256,
+   256
+  ],
+  "ok": true
+ },
+ "characters/elin/images/char_elin_angry.png": {
+  "kind": "portrait",
+  "canvas": [
+   1080,
+   1440
+  ],
+  "bbox": [
+   285,
+   127,
+   795,
+   1394
+  ],
+  "scale": 1.0,
+  "target": [
+   285,
+   127,
+   510,
+   1267
+  ],
+  "ok": true
+ },
+ "characters/elin/images/char_elin_normal.png": {
+  "kind": "portrait",
+  "canvas": [
+   1080,
+   1440
+  ],
+  "bbox": [
+   285,
+   127,
+   795,
+   1394
+  ],
+  "scale": 1.0,
+  "target": [
+   285,
+   127,
+   510,
+   1267
+  ],
+  "ok": true
+ },
+ "characters/elin/images/char_elin_smile.png": {
+  "kind": "portrait",
+  "canvas": [
+   1080,
+   1440
+  ],
+  "bbox": [
+   285,
+   127,
+   795,
+   1394
+  ],
+  "scale": 1.0,
+  "target": [
+   285,
+   127,
+   510,
+   1267
+  ],
+  "ok": true
+ },
+ "characters/elin/images/elin_back.png": {
+  "kind": "back",
+  "canvas": [
+   960,
+   1400
+  ],
+  "bbox": [
+   59,
+   123,
+   900,
+   1355
+  ],
+  "scale": 1.0,
+  "target": [
+   60,
+   123,
+   841,
+   1232
+  ],
+  "ok": true
+ },
+ "characters/reception/images/char_reception.png": {
+  "kind": "portrait",
+  "canvas": [
+   1080,
+   1440
+  ],
+  "bbox": [
+   283,
+   127,
+   797,
+   1394
+  ],
+  "scale": 1.0,
+  "target": [
+   283,
+   127,
+   514,
+   1267
+  ],
+  "ok": true
+ },
+ "characters/shopkeeper/images/char_shop_owner.png": {
+  "kind": "portrait",
+  "canvas": [
+   1080,
+   1440
+  ],
+  "bbox": [
+   216,
+   128,
+   863,
+   1393
+  ],
+  "scale": 1.0016,
+  "target": [
+   216,
+   127,
+   648,
+   1267
+  ],
+  "ok": true
+ },
+ "characters/smith/images/char_blacksmith.png": {
+  "kind": "portrait",
+  "canvas": [
+   1080,
+   1440
+  ],
+  "bbox": [
+   220,
+   128,
+   859,
+   1393
+  ],
+  "scale": 1.0016,
+  "target": [
+   220,
+   127,
+   640,
+   1267
+  ],
+  "ok": true
+ },
+ "characters/villager/images/char_villager.png": {
+  "kind": "portrait",
+  "canvas": [
+   1080,
+   1440
+  ],
+  "bbox": [
+   205,
+   127,
+   875,
+   1394
+  ],
+  "scale": 1.0,
+  "target": [
+   205,
+   127,
+   670,
+   1267
+  ],
+  "ok": true
+ },
+ "characters/yukino/images/avatar.png": {
+  "kind": "avatar",
+  "canvas": [
+   256,
+   256
+  ],
+  "ok": true
+ },
+ "characters/yukino/images/char_yukino_angry.png": {
+  "kind": "portrait",
+  "canvas": [
+   1080,
+   1440
+  ],
+  "bbox": [
+   329,
+   127,
+   752,
+   1394
+  ],
+  "scale": 1.0,
+  "target": [
+   328,
+   127,
+   423,
+   1267
+  ],
+  "ok": true
+ },
+ "characters/yukino/images/char_yukino_back.png": {
+  "kind": "back",
+  "canvas": [
+   960,
+   1400
+  ],
+  "bbox": [
+   150,
+   124,
+   810,
+   1355
+  ],
+  "scale": 1.0008,
+  "target": [
+   150,
+   123,
+   661,
+   1232
+  ],
+  "ok": true
+ },
+ "characters/yukino/images/char_yukino_normal.png": {
+  "kind": "portrait",
+  "canvas": [
+   1080,
+   1440
+  ],
+  "bbox": [
+   329,
+   127,
+   752,
+   1394
+  ],
+  "scale": 1.0,
+  "target": [
+   328,
+   127,
+   423,
+   1267
+  ],
+  "ok": true
+ },
+ "characters/yukino/images/char_yukino_smile.png": {
+  "kind": "portrait",
+  "canvas": [
+   1080,
+   1440
+  ],
+  "bbox": [
+   329,
+   127,
+   752,
+   1394
+  ],
+  "scale": 1.0,
+  "target": [
+   328,
+   127,
+   423,
+   1267
+  ],
+  "ok": true
+ }
+}

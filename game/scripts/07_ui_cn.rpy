@@ -58,6 +58,14 @@ translate None strings:
     old "Skipping"
     new "跳过中"
 
+
+    # ---- 云存档 / 同步（Ren'Py 新版菜单） ----
+    old "Upload Sync"
+    new "上传云存档"
+
+    old "Download Sync"
+    new "下载云存档"
+
     # ---- 存档界面 ----
     old "Page {}"
     new "第 {} 页"

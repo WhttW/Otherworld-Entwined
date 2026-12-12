@@ -26,7 +26,7 @@ define config.check_conflicting_properties = True
 
 ## An accent color used throughout the interface to label and highlight
 ## text.
-define gui.accent_color = "#a678ff"
+define gui.accent_color = "#e0b86b"
 
 ## The color used for a text button when it is neither selected nor hovered.
 define gui.idle_color = "#9b9bae"
@@ -47,8 +47,8 @@ define gui.insensitive_color = "#55555580"
 
 ## Colors used for the portions of bars that are not filled in. These are
 ## not used directly, but are used when re-generating bar image files.
-define gui.muted_color = "#3a2a5c"
-define gui.hover_muted_color = "#5b4390"
+define gui.muted_color = "#3b2c1e"
+define gui.hover_muted_color = "#5c4630"
 
 ## The colors used for dialogue and menu choice text.
 define gui.text_color = "#ffffff"

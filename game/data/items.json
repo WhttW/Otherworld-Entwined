@@ -1,0 +1,140 @@
+{
+ "version": 1,
+ "note": "普通道具图鉴（行囊里除装备以外的所有东西）。category 决定行囊的分类页：consumable 消耗品 / material 材料 / quest 任务品；rarity 与装备共用 N-R-SR-SSR 四档。effects 是详情页里的「属性与效果明细」，两列 [标签, 数值]；apply 是使用时真正生效的数值（目前支持 hp / mp）；giftable=true 的道具可以赠予同伴，affection 是赠予加的好感度；from_quest 表示接取该任务时自动入手。装备不在这里，见 equipment.json。 price 是售价（金币），只有消耗品/材料需要；界面上显示的价格与效果文字都从这里取，不要在脚本里手写。",
+ "items": [
+  {
+   "id": "potion",
+   "name": "治疗药水",
+   "category": "consumable",
+   "rarity": "N",
+   "desc": "杂货铺常备的红色药水，入口辛辣，咽下去时伤口会发烫，然后很快止住血。",
+   "effects": [
+    [
+     "HP 恢复",
+     "+50"
+    ],
+    [
+     "使用对象",
+     "我方单体"
+    ]
+   ],
+   "apply": {
+    "hp": 50
+   },
+   "price": 30
+  },
+  {
+   "id": "slime_gel",
+   "name": "史莱姆凝胶",
+   "category": "material",
+   "rarity": "N",
+   "desc": "黏糊糊的一团透明胶质，还带着林间的湿气。炼金房与诊所都用得上。",
+   "effects": [
+    [
+     "物品分类",
+     "魔物材料"
+    ],
+    [
+     "主要用途",
+     "药膏基底 / 委托交付"
+    ]
+   ],
+   "price": 0
+  },
+  {
+   "id": "wolf_fang",
+   "name": "狼牙",
+   "category": "material",
+   "rarity": "R",
+   "desc": "又硬又白的一颗獠牙，断口锋利。掺进刃里锻打能让刀口更耐咬。",
+   "effects": [
+    [
+     "物品分类",
+     "魔物材料"
+    ],
+    [
+     "主要用途",
+     "武器强化 / 委托交付"
+    ]
+   ],
+   "price": 0
+  },
+  {
+   "id": "herb",
+   "name": "林间草药",
+   "category": "material",
+   "rarity": "R",
+   "desc": "银灰色的叶子，揉碎后有股清苦的香气。晒干后能入药，也是艾琳常收的东西。",
+   "effects": [
+    [
+     "物品分类",
+     "草药材料"
+    ],
+    [
+     "主要用途",
+     "药剂调配 / 委托交付"
+    ]
+   ],
+   "price": 0
+  },
+  {
+   "id": "wild_lavender",
+   "name": "野生薰衣草束",
+   "category": "material",
+   "rarity": "R",
+   "desc": "用麻绳随手扎紧的紫色花束，香气柔和。村里人收到这个都会笑一下。",
+   "effects": [
+    [
+     "赠予效果",
+     "好感度 +15"
+    ],
+    [
+     "物品属性",
+     "可赠予材料"
+    ]
+   ],
+   "price": 0,
+   "giftable": true,
+   "affection": 15
+  },
+  {
+   "id": "beeswax_oil",
+   "name": "温热蜂蜡精油",
+   "category": "material",
+   "rarity": "SR",
+   "desc": "用野蜂蜡与草药精华慢慢熬出的淡金精油，触感温润，抹在手上有种被照顾的感觉。",
+   "effects": [
+    [
+     "赠予效果",
+     "好感度 +20"
+    ],
+    [
+     "物品属性",
+     "可赠予材料"
+    ]
+   ],
+   "price": 0,
+   "giftable": true,
+   "affection": 20
+  },
+  {
+   "id": "chief_letter",
+   "name": "村长的委托信",
+   "category": "quest",
+   "rarity": "N",
+   "desc": "火漆封口的一张粗纸，村长的字写得又大又急，末尾按了个指印。",
+   "effects": [
+    [
+     "物品类型",
+     "任务关键物品"
+    ],
+    [
+     "状态",
+     "不可丢弃"
+    ]
+   ],
+   "price": 0,
+   "from_quest": "q_main_01"
+  }
+ ]
+}

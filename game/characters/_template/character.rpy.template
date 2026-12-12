@@ -1,0 +1,93 @@
+# 新增角色模板 —— 复制本文件为 characters/<id>/character.rpy，把 <...> 换成实际内容
+#
+# 目录建议：
+#   characters/<id>/character.rpy    本文件（角色数据）
+#   characters/<id>/dialogue.rpy     角色的剧本（相遇、村庄对话、特殊战斗开场/胜负）
+#   characters/<id>/images/          立绘，1080×1440 透明 PNG
+#   characters/<id>/videos/          特殊战斗循环动画，webm
+#
+# 三条约定：
+#   1. 目录名 = 角色 id，char_image()/char_video_path() 靠它拼素材路径；
+#   2. 素材在配置里只写文件名，不写路径；
+#   3. 角色自己的剧本 label 用 hb_intro_<id> / hb_win_<id> / hb_lose_<id>，
+#      特殊战斗入口会自动找，找不到就走通用流程。
+#
+# 填完 village.places，角色就会自动出现在对应地点，公共脚本一行都不用改。
+
+define speaker_<id> = Character("<显示名>", color="#e8c48a")
+
+
+init -90 python:
+
+    register_character(dict(
+        id="<id>",
+        name="<显示名>",
+        short="<短名>",
+        title="<称号>",
+        role="companion",          # companion = 可收服同伴 / npc = 普通村民
+        color="#e8c48a",
+        speaker="speaker_<id>",    # 上面 define 的变量名
+
+        assets=dict(
+            portrait="portrait.png",
+            portrait_friendly="smile.png",
+            sprite="smile.png",    # 特殊战斗右侧立绘
+        ),
+
+        normal_battle=dict(
+            max_hp=120,
+            max_mp=80,
+            atk=20,
+            def_=8,
+            assist_skill=dict(name="<助战技名>", power=18),
+        ),
+
+        # 特殊战斗：一个技能可挂多支动画 + 多句台词，出招时各随机抽一支/一句
+        h_battle=dict(
+            max_satisfaction=100,
+            opening_skill="<开场技能 id>",
+            battle_bg="shop",                    # VILLAGE 里的地点 key
+            seat=dict(x=0.885, zoom=0.72, yoffset=171),
+
+            skills=[
+                dict(
+                    id="<技能 id>",
+                    name="<技能名>",
+                    videos=["a.webm", "b.webm"],
+                    is_mutual=False,             # True = 双向交融（她也涨满足度）
+                    player_ejac_burst=10,        # 一次性推高主角射精条
+                    self_sat_burst=0,            # 她自己的满足度涨幅
+                    tick_ejac=1.0,               # 持续期间每跳的射精值
+                    tick_sat=0.3,                # 持续期间每跳的满足度
+                    opening=True,                # 开场用这一招
+                    # finisher=True,             # 只在榨取阶段才抽到
+                    cast_lines=["<出招台词 1>", "<出招台词 2>"],
+                ),
+            ],
+
+            # 台词组：键名固定，缺哪个就不显示；同一组写多句会随机抽
+            dialogues=dict(
+                battle_start=["<开场挑衅>"],
+                rematch_start=["<再战台词>"],
+                player_ejac_50=["<射精条过半>"],
+                player_ejac_80=["<射精条快到顶>"],
+                self_sat_50=["<她满足度过半>"],
+                self_sat_80=["<她快到高潮>"],
+                on_player_calm_low=["<冷静·她从容>"],
+                on_player_calm_high=["<冷静·她动情>"],
+                on_player_tease_low=["<爱抚·她从从容>"],
+                on_player_tease_high=["<爱抚·她动情>"],
+                on_player_rush_low=["<加速·她从容>"],
+                on_player_rush_high=["<加速·她动情>"],
+                on_player_salve_low=["<草药·她从容>"],
+                on_player_salve_high=["<草药·她动情>"],
+                player_defeat=["<她赢了时嘲讽>"],
+                player_victory=["<她输了时台词>"],
+            ),
+        ),
+
+        village=dict(
+            label="village_<id>",                 # 点开走哪个 label
+            places=[dict(loc="square", x=0.5, act="<id>", friendly=True)],
+        ),
+    ))

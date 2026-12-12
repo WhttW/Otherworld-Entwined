@@ -1,0 +1,24 @@
+PASS  T1 四人普攻清场  |  phase=victory 循环=1
+PASS  T1 敌人全部倒下  |  [0]
+PASS  T1 队伍仍有余力
+PASS  T2 护盾确实减伤  |  普通=68 护盾=34
+PASS  T2 无护盾时敌人确实造成伤害  |  普通=68
+PASS  T3 满血喝药水不消耗  |  剩余=2 日志=艾琳 现在毫发无伤，不用浪费药水。
+PASS  T3 残血喝药水生效  |  HP=59 剩余=1
+PASS  T4 MP 不足拒绝施法且不结束回合  |  phase=player 日志=艾琳 的 MP 不足，用不了【草药投掷】。
+PASS  T5 逃跑结束战斗  |  phase=flee
+PASS  T6 倒下同伴不可选中  |  sel=None 日志=凯恩 已经力竭，无法行动。
+PASS  T7 目标倒下自动切换  |  target=木桩B idx=1
+PASS  T8 旧存档补全 bt_ 字段  |  bt_hp=110
+PASS  T9 全员倒下判定战败  |  phase=defeat 日志=艾琳 挥出一击，对 测试木桩 造成 56 点伤害。
+测试木桩 扑向 艾琳，造成 1024 点伤害——艾琳 倒下了。
+PASS  T10 全员力竭进场自动站起  |  hp=[73]
+PASS  T11 敌人奖励为正  |  exp=55 gold=22
+PASS  T12 CP 不足不能放 S 技  |  cp=0
+PASS  T12 S 技消耗全部 CP 并造成重击  |  cp=0 dmg=140
+PASS  T13 满血不浪费治疗技  |  MP=182
+PASS  T13 残血治疗生效并扣 MP  |  HP=55 MP=182
+PASS  T14 状态页列出四名同伴  |  rows=4
+PASS  T14 每行带技能文本  |  ['【草药投掷】12MP', '【烈焰斩】12MP', '【暗影箭】12MP', '【圣盾猛击】12MP']
+
+总计 21 项，失败 0 项

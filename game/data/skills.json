@@ -1,0 +1,176 @@
+{
+ "version": 1,
+ "note": "技能主数据：普通战斗 MP 技 / S技 / 助战技 / 特殊战斗招式。角色表只能写这里存在的 id，不允许在角色文件里内联定义技能（名字、消耗、数值、描述都归这里）。角色专属的只有「素材与台词」：特殊战斗的 videos 与 cast_lines 写在角色文件的 h_battle.binds 里。 target = one / all（单体或全体）；vfx / cutin 引用 data/vfx.json 的特效 id；heal_party 是 S技顺带回复全队的量。",
+ "nb_skills": [
+  {
+   "id": "sk_herb_throw",
+   "name": "草药投掷",
+   "kind": "attack",
+   "cost": 12,
+   "power": 1.5,
+   "target": "one",
+   "desc": "投出特制麻痹药粉，造成 150% 魔法伤害。"
+  },
+  {
+   "id": "sk_healing_wind",
+   "name": "治愈之风",
+   "kind": "heal",
+   "cost": 18,
+   "heal": 36,
+   "target": "one",
+   "desc": "召唤森林微风，恢复 36 点生命值。"
+  },
+  {
+   "id": "sk_star_blessing",
+   "name": "星辉庇护",
+   "kind": "shield",
+   "cost": 18,
+   "heal": 18,
+   "target": "one",
+   "desc": "张开星光护盾，全队本回合受伤减半并回复 18 HP。"
+  },
+  {
+   "id": "sk_frost_critique",
+   "name": "冷语破防",
+   "kind": "attack",
+   "cost": 12,
+   "power": 1.35,
+   "target": "one",
+   "vfx": "vfx_frost_critique",
+   "desc": "一句冷静的点评先击溃对方心神，随后补上精准的斩击。造成 135% 伤害。"
+  },
+  {
+   "id": "sk_silent_blade",
+   "name": "静雪连斩",
+   "kind": "attack",
+   "cost": 20,
+   "power": 1.75,
+   "target": "one",
+   "vfx": "vfx_silent_blade",
+   "desc": "踏前半步，以几乎听不见声音的速度连挥数刀。造成 175% 伤害。"
+  },
+  {
+   "id": "sk_frost_wall",
+   "name": "霜之壁",
+   "kind": "shield",
+   "cost": 18,
+   "heal": 14,
+   "target": "one",
+   "desc": "在身前凝出一层薄冰，全队本回合受伤减半并回复 14 HP。"
+  }
+ ],
+ "nb_specials": [
+  {
+   "id": "sp_nature_revival",
+   "name": "自然复苏领域",
+   "type": "奥义全体",
+   "cp": 100,
+   "power": 2.5,
+   "heal_party": 40,
+   "target": "all",
+   "desc": "展开生命泉涌结界，大幅治愈全队并净化异常，随后倾泻圣光。"
+  },
+  {
+   "id": "sp_absolute_zero",
+   "name": "绝对零度·断罪",
+   "type": "奥义单体",
+   "cp": 100,
+   "power": 2.7,
+   "target": "one",
+   "vfx": "vfx_absolute_zero",
+   "cutin": "vfx_ult_cutin",
+   "desc": "把四周的水汽压成无数细刃，沿着目标的破绽一并斩落。造成 270% 伤害。"
+  }
+ ],
+ "nb_assists": [
+  {
+   "id": "as_starlight_heal",
+   "name": "星光治愈",
+   "power": 18,
+   "desc": "在同伴出手的间隙补上一缕星光，替队伍兜住底。"
+  },
+  {
+   "id": "as_frost_insight",
+   "name": "破绽指摘",
+   "power": 20,
+   "desc": "她不屑于打下手，只把对手的破绽指给你看。"
+  }
+ ],
+ "hb_skills": [
+  {
+   "id": "hb_warm_oil_hand",
+   "name": "温热草油手交",
+   "is_mutual": false,
+   "opening": true,
+   "player_ejac_burst": 8,
+   "self_sat_burst": 0,
+   "tick_ejac": 1.0,
+   "tick_sat": 0.3
+  },
+  {
+   "id": "hb_mint_kiss",
+   "name": "薄荷甜香轻吻",
+   "is_mutual": true,
+   "player_ejac_burst": 9,
+   "self_sat_burst": 4,
+   "tick_ejac": 1.15,
+   "tick_sat": 0.55
+  },
+  {
+   "id": "hb_acupoint_tease",
+   "name": "指尖穴位挑逗",
+   "is_mutual": false,
+   "player_ejac_burst": 13,
+   "self_sat_burst": 0,
+   "tick_ejac": 1.35,
+   "tick_sat": 0.3
+  },
+  {
+   "id": "hb_body_rub",
+   "name": "贴身软玉磨蹭",
+   "is_mutual": true,
+   "player_ejac_burst": 15,
+   "self_sat_burst": 6,
+   "tick_ejac": 1.5,
+   "tick_sat": 0.65
+  },
+  {
+   "id": "hb_rosemary_frenzy",
+   "name": "迷迭香狂热索取",
+   "is_mutual": true,
+   "finisher": true,
+   "player_ejac_burst": 20,
+   "self_sat_burst": 12,
+   "tick_ejac": 1.9,
+   "tick_sat": 0.85
+  },
+  {
+   "id": "hb_private_tease",
+   "name": "私处诱惑",
+   "is_mutual": false,
+   "player_ejac_burst": 6,
+   "self_sat_burst": 0,
+   "tick_ejac": 1.5,
+   "tick_sat": 0.55
+  },
+  {
+   "id": "hb_oral_service",
+   "name": "口交",
+   "is_mutual": false,
+   "player_ejac_burst": 8,
+   "self_sat_burst": 0,
+   "tick_ejac": 2.0,
+   "tick_sat": 0.8
+  },
+  {
+   "id": "hb_cowgirl_ride",
+   "name": "乘骑位",
+   "is_mutual": true,
+   "finisher": true,
+   "player_ejac_burst": 12,
+   "self_sat_burst": 8,
+   "tick_ejac": 2.6,
+   "tick_sat": 1.6
+  }
+ ]
+}

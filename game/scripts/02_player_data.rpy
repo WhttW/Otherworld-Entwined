@@ -45,6 +45,7 @@ init python:
                 self.atk += 4
                 self.def_ += 2
                 self.max_stamina += 5
+                self.max_pleasure += 5      # 精力成长 = 特殊战斗里能扛得更久
                 # 升级回满
                 self.hp = self.max_hp
                 self.mp = self.max_mp
@@ -83,20 +84,48 @@ init python:
                 self.affection = min(100, self.affection + 30)
 
 
+init python:
+
+    def initial_party_ids():
+        """开局就在队里的同伴：角色表 roster.starting=True。
+        入队靠对话（roster_join），特殊战斗只作为入队后的奖励关，不再是收服条件。"""
+        return [c["id"] for c in chars_with_role("companion")
+                if (c.get("roster") or {}).get("starting")]
+
+    def build_npc_db():
+        """可收服同伴的运行时对象：名字、助战技能、满足度上限都来自角色配置。
+        同伴名单只认 character.rpy 里 role="companion" 的角色，脚本里不再留任何角色占位。
+        「初始角色」由 roster.starting 标记，开局就把运行时状态置为已入队，
+        好感度取角色表里的基准值 —— 名录与战斗读到的永远是同一份状态。"""
+        out = {}
+        for c in chars_with_role("companion"):
+            cid = c["id"]
+            assist_name, assist_power = char_assist(cid)
+            sat_max = sat_max_of(cid)
+            npc = SpecialNPC(cid, c.get("name") or cid, assist_name,
+                             assist_power, h_max_pleasure=sat_max)
+            roster = c.get("roster") or {}
+            npc.affection = int(roster.get("affection", 0) or 0)
+            npc.is_recruited = bool(roster.get("starting", False))
+            out[cid] = npc
+        return out
+
+
 # ---------------- 全局状态 ----------------
 
 default player = Player()
 
-default npc_db = {
-    "elin": SpecialNPC("elin", "艾琳", "星光治愈", 18)
-}
+default npc_db = build_npc_db()
 
-default recruited_npcs = []      # 已收服 NPC 的 id 列表，普通战斗直接读这里
+default recruited_npcs = initial_party_ids()   # 已入队 NPC 的 id 列表，普通战斗直接读这里
 
 default inventory = {            # 简易背包：道具 id -> 数量
     "potion": 1
 }
 
-default item_info = {
-    "potion": ("治疗药水", "恢复 50 点 HP"),
-}
+# 道具名字与描述不再写死：直接从 data/items.json 生成（见 15_bag.rpy 的 build_item_info），
+# 任务日志、掉落播报、行囊详情读的都是同一份数据。
+default item_info = build_item_info()
+
+# 行囊搜索框里输入的字（输入框直接绑这个变量，改动即刷新列表）
+default bag_query = ""

@@ -1,0 +1,262 @@
+{
+  "version": 2,
+  "note": "只放装备主数据：id / 名字 / 槽位 / 设计档位 tier / 描述 / 基础数值。槽位表、属性表、战力权重、品级倍率都是固定规则，写死在 scripts/00_equipment.rpy；掉落物不在这里，跟着怪物走（data/monsters.json）。item.stats 记的是该装备设计档位 tier 下的数值，掉成别的品级时按 mult 比值等比换算。",
+  "items": [
+    {
+      "id": "wp_herb_staff",
+      "name": "月光草木杖",
+      "slot": "weapon",
+      "tier": "R",
+      "desc": "镶嵌着荧光月光草晶石的木杖，提升治愈量与精神集中力。",
+      "stats": {
+        "hp": 20,
+        "mp": 35,
+        "atk": 18,
+        "def": 4,
+        "spd": 3,
+        "crit": 2,
+        "endurance": 6
+      }
+    },
+    {
+      "id": "wp_mithril_sword",
+      "name": "秘银骑士长剑",
+      "slot": "weapon",
+      "tier": "SR",
+      "desc": "王都工匠以秘银锻造的制式长剑，攻守兼备。",
+      "stats": {
+        "hp": 35,
+        "mp": 10,
+        "atk": 34,
+        "def": 12,
+        "spd": 5,
+        "crit": 6,
+        "endurance": 4
+      }
+    },
+    {
+      "id": "wp_shadow_daggers",
+      "name": "暮色双生短刃",
+      "slot": "weapon",
+      "tier": "SR",
+      "desc": "淬有暗影草汁液的双匕首，大幅提高先手速度与暴击率。",
+      "stats": {
+        "hp": 10,
+        "mp": 15,
+        "atk": 31,
+        "def": 2,
+        "spd": 14,
+        "crit": 14,
+        "endurance": 3
+      }
+    },
+    {
+      "id": "wp_astral_tome",
+      "name": "星辉咏唱魔导书",
+      "slot": "weapon",
+      "tier": "R",
+      "desc": "记录着星辰术式的古籍，充盈着纯净魔力。",
+      "stats": {
+        "hp": 15,
+        "mp": 45,
+        "atk": 26,
+        "def": 3,
+        "spd": 4,
+        "crit": 5,
+        "endurance": 5
+      }
+    },
+    {
+      "id": "wp_valkyrie_spear",
+      "name": "苍穹誓约圣枪",
+      "slot": "weapon",
+      "tier": "SSR",
+      "desc": "女武神所持有的神圣长枪，枪锋流转着破邪金光。",
+      "stats": {
+        "hp": 55,
+        "mp": 30,
+        "atk": 48,
+        "def": 15,
+        "spd": 11,
+        "crit": 12,
+        "endurance": 10
+      }
+    },
+    {
+      "id": "ar_herbalist_apron",
+      "name": "森林草药师围裙装",
+      "slot": "armor",
+      "tier": "N",
+      "desc": "缝有多个草药收纳袋的亚麻长裙，散发着安神草香。",
+      "stats": {
+        "hp": 30,
+        "mp": 20,
+        "atk": 2,
+        "def": 12,
+        "spd": 4,
+        "crit": 0,
+        "endurance": 8
+      }
+    },
+    {
+      "id": "ar_vanguard_plate",
+      "name": "白银狮心胸甲",
+      "slot": "armor",
+      "tier": "SR",
+      "desc": "厚实的精钢胸甲，能够正面抵御魔物的猛烈冲撞。",
+      "stats": {
+        "hp": 85,
+        "mp": 5,
+        "atk": 4,
+        "def": 30,
+        "spd": -2,
+        "crit": 0,
+        "endurance": 7
+      }
+    },
+    {
+      "id": "ar_dragon_leather",
+      "name": "幼龙鳞片轻甲",
+      "slot": "armor",
+      "tier": "SR",
+      "desc": "以柔韧龙鳞鞣制的紧身皮甲，兼顾高机动性与防护力。",
+      "stats": {
+        "hp": 50,
+        "mp": 15,
+        "atk": 8,
+        "def": 20,
+        "spd": 9,
+        "crit": 5,
+        "endurance": 6
+      }
+    },
+    {
+      "id": "ar_starlight_robe",
+      "name": "织星者丝绸法袍",
+      "slot": "armor",
+      "tier": "R",
+      "desc": "以魔蚕丝编织的轻盈长袍，能有效隔绝外界的精神干扰。",
+      "stats": {
+        "hp": 35,
+        "mp": 40,
+        "atk": 6,
+        "def": 14,
+        "spd": 5,
+        "crit": 3,
+        "endurance": 11
+      }
+    },
+    {
+      "id": "ac_dew_pendant",
+      "name": "晨露翡翠吊坠",
+      "slot": "accessory",
+      "tier": "R",
+      "desc": "内部封印着一滴清晨露水的翡翠，佩戴后头脑格外清醒。",
+      "stats": {
+        "hp": 25,
+        "mp": 25,
+        "atk": 4,
+        "def": 6,
+        "spd": 4,
+        "crit": 2,
+        "endurance": 12
+      }
+    },
+    {
+      "id": "ac_crimson_ring",
+      "name": "绯红誓约指环",
+      "slot": "accessory",
+      "tier": "SSR",
+      "desc": "象征深厚羁绊的红宝石金戒，大幅增强灵魂共鸣与抗压耐力。",
+      "stats": {
+        "hp": 45,
+        "mp": 35,
+        "atk": 14,
+        "def": 10,
+        "spd": 8,
+        "crit": 8,
+        "endurance": 18
+      }
+    },
+    {
+      "id": "ac_wind_boots",
+      "name": "疾风羽毛护符",
+      "slot": "accessory",
+      "tier": "R",
+      "desc": "以狮鹫尾羽制成的护符，让行动步伐轻快如风。",
+      "stats": {
+        "hp": 15,
+        "mp": 10,
+        "atk": 6,
+        "def": 4,
+        "spd": 12,
+        "crit": 7,
+        "endurance": 3
+      }
+    },
+    {
+      "id": "ac_iron_will_band",
+      "name": "静心黑曜石手环",
+      "slot": "accessory",
+      "tier": "N",
+      "desc": "打磨光滑的黑曜石手环，有助于在高压环境下稳住心神。",
+      "stats": {
+        "hp": 20,
+        "mp": 10,
+        "atk": 0,
+        "def": 8,
+        "spd": 1,
+        "crit": 0,
+        "endurance": 14
+      }
+    },
+    {
+      "id": "rl_sage_stone",
+      "name": "贤者之石残片",
+      "slot": "relic",
+      "tier": "SSR",
+      "desc": "蕴含炼金术巅峰奥秘的赤红结晶，全面增幅持有者潜能。",
+      "stats": {
+        "hp": 40,
+        "mp": 50,
+        "atk": 20,
+        "def": 14,
+        "spd": 6,
+        "crit": 9,
+        "endurance": 15
+      }
+    },
+    {
+      "id": "rl_aroma_censer",
+      "name": "迷迭香安神香炉",
+      "slot": "relic",
+      "tier": "R",
+      "desc": "艾琳随身携带的精致小香炉，袅袅青烟能大幅平复燥热。",
+      "stats": {
+        "hp": 30,
+        "mp": 30,
+        "atk": 8,
+        "def": 8,
+        "spd": 3,
+        "crit": 2,
+        "endurance": 16
+      }
+    },
+    {
+      "id": "rl_oath_chalice",
+      "name": "黄金黎明圣杯",
+      "slot": "relic",
+      "tier": "SR",
+      "desc": "刻满古代祝福铭文的圣杯，赋予同伴不屈的斗志。",
+      "stats": {
+        "hp": 60,
+        "mp": 25,
+        "atk": 12,
+        "def": 16,
+        "spd": 4,
+        "crit": 4,
+        "endurance": 12
+      }
+    }
+  ]
+}

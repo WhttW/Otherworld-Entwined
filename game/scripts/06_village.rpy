@@ -3,7 +3,8 @@
 # 设计要点：
 #   1. 地点用数据表描述，加新地点只需在 VILLAGE 里加一条 + 一张背景；
 #   2. 导航界面只抛出两种动作：move（换地点）和 act（触发本地事件），
-#      具体事件在 08_village_events.rpy 里实现，界面本身不含游戏逻辑。
+#      具体事件在 08_village_events.rpy / 11_npcs.rpy 里实现，界面本身不含游戏逻辑；
+#   3. 一个地点可以同时站多个 NPC（NPC_PLACEMENT，见 11_npcs.rpy），点谁就和谁说话。
 
 init python:
     # 地点表：name 显示名，bg 背景图，desc 一句话描写，exits 可去的地方
@@ -20,7 +21,7 @@ init python:
         ),
         "shop": dict(
             name="杂货铺", bg="bg_shop",
-            desc="货架上堆着药水、干粮和生锈的工具，老板在柜台后打瞌睡。",
+            desc="货架上堆着药水、干粮和生锈的工具，柜台后有人正打着算盘。",
             exits=["square"],
         ),
         "gate": dict(
@@ -34,6 +35,23 @@ init python:
         """已收服同伴的展示文本（状态页用）"""
         return ["%s（%s）" % (npc_db[i].name, npc_db[i].assist_skill_name)
                 for i in recruited_npcs if i in npc_db]
+
+    def village_npc_img(npc):
+        """立绘选择：已收服的同伴换成更亲近的表情"""
+        if npc.get("img_friendly"):
+            entry = npc_db.get(npc["id"]) if isinstance(npc_db, dict) else None
+            if entry is not None and getattr(entry, "is_recruited", False):
+                return npc["img_friendly"]
+        return npc["img"]
+
+
+image npc_glow_anim:
+    "images/ui/panels/npc_glow.png"
+    alpha 0.35
+    block:
+        linear 1.8 alpha 0.62
+        linear 1.8 alpha 0.35
+        repeat
 
 
 # ---------------- 村庄状态 ----------------
@@ -54,56 +72,150 @@ screen village_screen(loc_id):
 
     add loc["bg"]
 
-    # 地点名与描写
-    frame:
-        xpos 56
-        ypos 44
-        xsize 800
-        padding (30, 22)
-        vbox:
-            spacing 8
-            text loc["name"] size 42 color "#ffffff"
-            text loc["desc"] size 22 color "#c9c4dd"
+    # ================= 顶部左侧：地点标题卡片（地图卷轴 + 名称） =================
+    frame style "fantasy_panel_sm":
+        xpos 28 ypos 22
+        hbox:
+            spacing 14
+            add "images/ui/icons/icon_map_scroll.png" xysize (58, 58) yalign 0.5
+            text loc["name"] style "fantasy_title_text" size 32 yalign 0.5
 
-    # 常驻状态条
-    frame:
-        xalign 0.97
-        ypos 44
-        xsize 470
-        padding (26, 18)
-        vbox:
-            spacing 8
-            text ("Lv.%d      金币 %d" % (player.level, player.gold)) size 24 xalign 1.0
-            text ("HP %d / %d" % (player.hp, player.max_hp)) size 20 xalign 1.0
-            bar value StaticValue(player.hp, player.max_hp) xsize 418 ysize 14 xalign 1.0
-            text ("MP %d / %d" % (player.mp, player.max_mp)) size 20 xalign 1.0
-            bar value StaticValue(player.mp, player.max_mp) xsize 418 ysize 10 xalign 1.0
+    # ================= 左上：追踪中的任务（接了任务才会出现） =================
+    if quest_tracked and quest_is_active(quest_tracked):
+        $ _tq = quest_get(quest_tracked)
+        frame style "fantasy_panel_sm":
+            xpos 28 ypos 132
+            xsize 448
+            padding (34, 16)
+            vbox:
+                spacing 4
+                text ("追踪：" + _tq.title):
+                    size 21 color "#ffd573" bold True outlines [(2, "#120d09", 0, 0)]
+                for _t, _h, _n, _ok in quest_obj_lines(_tq):
+                    text ("%s　%d / %d" % (_t, _h, _n)):
+                        size 19
+                        color ("#8fd08a" if _ok else "#e8dcc4")
+                        bold True
+                        outlines [(2, "#120d09", 0, 0)]
 
-    # 左下：本地交互
-    vbox:
-        xpos 56
-        yalign 0.88
+    # ================= 顶部中间：快捷功能图标按钮（背包 / 任务 / 头盔=角色状态） =================
+    hbox:
+        xalign 0.5 ypos 24
+        spacing 16
+        for _btn, _alt, _act in [
+            ("images/ui/buttons/btn_bag.png", "背包", "bag"),
+            ("images/ui/buttons/btn_quest.png", "任务", "quests"),
+            ("images/ui/buttons/btn_equip.png", "查看状态", "status"),
+        ]:
+            button:
+                action Return(("act", _act))
+                alt _alt
+                tooltip _alt
+                add _btn xysize (72, 72)
+
+        # 冒险者名录：角色总览、详情、换装（不额外设计图标，直接用一个文字按钮）
+        textbutton "冒险者名录":
+            style "roster_button"
+            ysize 72
+            yalign 0.5
+            action Return(("act", "roster"))
+
+    # ================= 顶部右侧：状态面板（HP / MP / 金币） + 小地图 =================
+    hbox:
+        xanchor 1.0 xpos 1.0 xoffset -28 ypos 22
         spacing 14
-        if loc_id == "home":
-            textbutton "睡一觉（回满 HP/MP，自动存档）" action Return(("act", "sleep"))
-        elif loc_id == "square":
-            textbutton "和艾琳说话" action Return(("act", "elin"))
-        elif loc_id == "shop":
-            textbutton "看看货架" action Return(("act", "shop"))
-        elif loc_id == "gate":
-            textbutton "走进森林外围" action Return(("act", "forest"))
-        textbutton "查看状态" action Return(("act", "status"))
 
-    # 右下：去其它地方
-    vbox:
-        xalign 0.97
-        yalign 0.88
-        spacing 14
-        for tid in loc["exits"]:
-            textbutton ("前往 " + VILLAGE[tid]["name"]):
-                action Return(("move", tid))
-                xalign 1.0
-                text_color "#a678ff"
+        # 状态卡：心形 HP、宝石 MP、金币
+        frame style "fantasy_panel_sm":
+            vbox:
+                spacing 8
+                hbox:
+                    spacing 10
+                    add "images/ui/status/status_hp.png" xysize (36, 36) yalign 0.5
+                    bar:
+                        value StaticValue(player.hp, player.max_hp)
+                        xysize (214, 22) yalign 0.5
+                        style "fantasy_hp_bar"
+                hbox:
+                    spacing 10
+                    add "images/ui/status/status_mp.png" xysize (36, 36) yalign 0.5
+                    bar:
+                        value StaticValue(player.mp, player.max_mp)
+                        xysize (214, 22) yalign 0.5
+                        style "fantasy_mp_bar"
+                hbox:
+                    spacing 10
+                    add "images/ui/status/status_gold.png" xysize (36, 36) yalign 0.5
+                    text ("{:,} G".format(player.gold) + "      Lv." + str(player.level)):
+                        style "fantasy_value_text" size 22 yalign 0.5
+
+        # 小地图装饰
+        frame style "fantasy_panel_sm":
+            xysize (140, 140)
+            add "images/items/item_map.png" xysize (100, 100) align (0.5, 0.5)
+
+    # ================= 场景角色：立绘 + 点击交谈 =================
+    # 按钮位置固定：早先「悬停上浮 8px」会把命中区一起挪走，
+    # 鼠标停在边缘时会 hover→上移→失焦→回落→再 hover 反复抖动，这里不再位移。
+    for _n, _nx, _nz in village_layout(loc_id):
+        $ _nimg = village_npc_img(_n)
+
+        button:
+            xanchor 0.5
+            xpos _nx
+            yanchor 1.0
+            ypos 1.0
+            yoffset -14
+            padding (0, 0)
+            background None
+            alt ("和" + _n["name"] + "说话")
+            action Return(("act", _n["act"]))
+            add _nimg zoom _nz
+
+        # 头顶任务标记：! 可接任务 / ? 进行中或可交付 / 红心 可收服
+        # 标记 160px 图按 0.5 缩到 80px 高，底边落在 y286，与头部（内容顶 ~305）留出空隙
+        $ _mk = npc_quest_marker(_n["id"])
+        if _mk:
+            add QUEST_MARKER_IMG[_mk] at npc_marker_bob:
+                xanchor 0.5
+                xpos _nx
+                ypos 206
+                zoom 0.5
+
+    # ================= 底部左侧：地点描写 =================
+    frame style "fantasy_outer_frame":
+        xpos 28 yanchor 1.0 ypos 1.0 yoffset -24
+        xsize 620 ysize 132
+        text loc["desc"] style "fantasy_body_text" size 20 align (0.5, 0.5) text_align 0.5 xmaximum 520
+
+    # ================= 左下：本地互动（在描写框上方） =================
+    if loc_id != "square":
+        vbox:
+            xpos 28 yanchor 1.0 ypos 1.0 yoffset -186
+            spacing 10
+            if loc_id == "home":
+                textbutton "睡一觉（回满状态）":
+                    style "map_action_button"
+                    tooltip "回满 HP/MP，并自动存档"
+                    action Return(("act", "sleep"))
+            elif loc_id == "shop":
+                textbutton "看看货架" style "map_action_button" action Return(("act", "shop"))
+            elif loc_id == "gate":
+                textbutton "走进森林外围" style "map_action_button" action Return(("act", "forest"))
+
+    # ================= 右下：可前往（纯文字紧凑列表） =================
+    frame style "fantasy_panel_sm":
+        xanchor 1.0 xpos 1.0 xoffset -24 yanchor 1.0 ypos 1.0 yoffset -24
+        xsize 220
+        padding (34, 28)
+        vbox:
+            spacing 6
+            text "可前往" style "fantasy_title_text" size 20 xalign 0.5
+            for tid in loc["exits"]:
+                textbutton VILLAGE[tid]["name"]:
+                    style "nav_compact_button"
+                    alt ("前往 " + VILLAGE[tid]["name"])
+                    action Return(("move", tid))
 
 
 # ---------------- 导航主循环 ----------------
@@ -133,7 +245,8 @@ label village_loop:
 label village_on_enter(loc_id):
     if loc_id == "square" and not village_flags["elin_met"]:
         scene expression VILLAGE["square"]["bg"]
-        "广场的井边站着一个人影。"
-        "紫色短发，背着一只鼓鼓的药囊，正低头把草药捆成一小把一小把。"
+        "广场的井边站着两个人影。"
+        "一个是背着药囊的紫发女人，正低头把草药捆成一小把一小把。"
+        "另一个是白须的老者，拄着一根发亮的木杖，站在井沿边看水。"
         "她抬眼扫了你一下，目光在你腰间的短剑上停了半秒，又低回去。"
     return

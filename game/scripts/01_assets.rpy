@@ -55,15 +55,11 @@ init:
                              "战斗背景 F：通用战场", "1920 × 1080　bg_battle.png",
                              tpos=(0.05, 0.60), npos=(0.05, 0.66))
 
-    # ---- 角色立绘：1080x1440 透明 PNG，放 game/images/char/ ----
-    image char_player = art_sprite("images/char/char_player_normal.png", "#3f7fd6",
-                                   "立绘：主角", "1080×1440 透明")
-    image char_elin = art_sprite("images/char/char_elin_normal.png", "#7b56c9",
-                                 "立绘：艾琳（普通）", "1080×1440 透明")
-    image char_elin_smile = art_sprite("images/char/char_elin_smile.png", "#7b56c9",
-                                       "立绘：艾琳（微笑）", "1080×1440 透明")
-    image char_elin_angry = art_sprite("images/char/char_elin_angry.png", "#7b56c9",
-                                       "立绘：艾琳（生气）", "1080×1440 透明")
+    # ---- 角色立绘 ----
+    # 角色立绘**不在这个文件里逐个人写**：每个角色目录的 character.rpy 里登记
+    # assets.portrait / portrait_friendly / portrait_angry，init 10 会自动注册成
+    # image char_<id> / char_<id>_smile / char_<id>_angry（见 characters/_registry.rpy）。
+    # 加角色不用改这里，这样也就不会出现「路径写在两个地方、其中一个失效」的情况。
 
     # ---- 小怪 ----
     image char_slime = art_sprite("images/char/char_slime.png", "#3f8f5a",
@@ -73,6 +69,45 @@ init:
 
 
 # ---- 对话角色 ----
+# 主角是玩家自己，留在这里；其余角色的 Character 定义跟着角色走，
+# 见 game/characters/<id>/character.rpy（名字、颜色和角色数据放在一处）。
 define mc = Character("主角", color="#7fc4ff")
-define elin = Character("艾琳", color="#c9a4ff")
-define shopkeeper = Character("杂货铺老板", color="#e8c48a")
+
+
+init 10 python:
+
+    def char_art_audit():
+        """立绘自检：角色登记的素材必须在、且符合 CHAR_ART 的唯一标准。
+
+        只报**素材问题**（缺文件 / 画布尺寸不对），不提供「按角色调位置」的补丁：
+        不符合标准就重跑 `python tools/asset_frame.py --fix --avatar` 归一化素材。"""
+        problems = []
+        plan = (("portrait", "portrait"), ("portrait_friendly", "portrait"),
+                ("portrait_angry", "portrait"), ("sprite", "portrait"),
+                ("avatar", "avatar"))
+        for cid in CHAR_ORDER:
+            for key, kind in plan:
+                fn = ((char_get(cid) or {}).get("assets") or {}).get(key)
+                if not fn:
+                    continue
+                path = char_image(cid, key)
+                if not renpy.loadable(path):
+                    problems.append("%s 的 %s 素材不存在：%s" % (cid, key, path))
+                elif not char_art_ok(path, kind):
+                    problems.append("%s 的 %s 画布不是 %dx%d：%s（跑 tools/asset_frame.py --fix）"
+                                    % (cid, key, CHAR_ART[kind][0], CHAR_ART[kind][1], path))
+            back = char_nb(cid).get("back_sprite")
+            if back:
+                path = _char_file(cid, back)
+                if not renpy.loadable(path):
+                    problems.append("%s 的出战立绘不存在：%s" % (cid, path))
+                elif not char_art_ok(path, "back"):
+                    problems.append("%s 的出战立绘画布不是 %dx%d：%s（跑 tools/asset_frame.py --fix）"
+                                    % (cid, CHAR_ART["back"][0], CHAR_ART["back"][1], path))
+        return problems
+
+    store.char_art_problems = char_art_audit()
+    if store.char_art_problems:
+        print("[art] 立绘素材自检发现问题：")
+        for _p in store.char_art_problems:
+            print("  - " + _p)

@@ -260,7 +260,9 @@ screen quick_menu():
 ## the player has not explicitly hidden the interface.
 define config.overlay_screens += [ "quick_menu" ]
 
-default quick_menu = True
+## 底部快捷栏默认隐藏：存档/读档/设置等功能只在按 ESC 打开的游戏菜单中出现。
+## 如需恢复底部常驻按钮，把这行改回 True 即可。
+default quick_menu = False
 
 style quick_menu is hbox
 style quick_button is default
@@ -305,6 +307,11 @@ screen navigation():
             textbutton _("History") action ShowMenu("history")
 
             textbutton _("Save") action ShowMenu("save")
+
+            ## 原底部快捷栏的快速存/读，改为只在 ESC 游戏菜单中出现
+            textbutton _("Q.Save") action QuickSave()
+
+            textbutton _("Q.Load") action QuickLoad()
 
         textbutton _("Load") action ShowMenu("load")
 

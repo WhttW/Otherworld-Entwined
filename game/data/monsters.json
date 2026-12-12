@@ -1,0 +1,119 @@
+{
+  "version": 1,
+  "note": "怪物图鉴。数值是「建议挑战等级 lv」下的基准值，主角等级高出去后由 nb_make_enemies 按 gap 成长。drops 放掉落物 id：materials 是背包素材（道具 id + 概率），equipment 是装备（装备 id 池 + 掉落概率 + 品级权重）。没配 drops 的怪（含测试木桩）回落到 default_drops。加怪只要往 monsters 里加一条。",
+  "monsters": [
+    {
+      "id": "forest_slime",
+      "name": "森林史莱姆",
+      "area": "forest",
+      "lv": 1,
+      "hp": 90,
+      "atk": 16,
+      "def": 6,
+      "exp": 55,
+      "gold": 22,
+      "sprite": "char_slime",
+      "sprite_battle": "images/char/battle_slime.png",
+      "desc": "森林外围最常见的魔物，弹跳着撞人，攻击不高但很耐打。",
+      "drops": {
+        "materials": [
+          {
+            "id": "slime_gel",
+            "chance": 0.7
+          },
+          {
+            "id": "herb",
+            "chance": 0.3
+          },
+          {
+            "id": "potion",
+            "chance": 0.1
+          },
+          {
+            "id": "wild_lavender",
+            "chance": 0.18
+          }
+        ],
+        "equipment": {
+          "chance": 0.16,
+          "items": [
+            "ar_herbalist_apron",
+            "ac_iron_will_band",
+            "ac_dew_pendant",
+            "rl_aroma_censer"
+          ],
+          "weights": {
+            "N": 70,
+            "R": 22,
+            "SR": 7,
+            "SSR": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "shadow_wolf",
+      "name": "暗影狼",
+      "area": "forest",
+      "lv": 3,
+      "hp": 150,
+      "atk": 24,
+      "def": 10,
+      "exp": 95,
+      "gold": 45,
+      "sprite": "char_wolf",
+      "sprite_battle": "images/char/battle_wolf.png",
+      "desc": "毛色如暮影的独狼，出手快、咬得狠，身上常挂着猎来的武器残件。",
+      "drops": {
+        "materials": [
+          {
+            "id": "wolf_fang",
+            "chance": 0.75
+          },
+          {
+            "id": "herb",
+            "chance": 0.25
+          },
+          {
+            "id": "potion",
+            "chance": 0.1
+          },
+          {
+            "id": "beeswax_oil",
+            "chance": 0.15
+          }
+        ],
+        "equipment": {
+          "chance": 0.22,
+          "items": [
+            "wp_herb_staff",
+            "wp_shadow_daggers",
+            "ar_dragon_leather",
+            "ac_wind_boots"
+          ],
+          "weights": {
+            "N": 55,
+            "R": 30,
+            "SR": 12,
+            "SSR": 3
+          }
+        }
+      }
+    }
+  ],
+  "default_drops": {
+    "equipment": {
+      "chance": 0.12,
+      "items": [
+        "wp_herb_staff",
+        "wp_mithril_sword",
+        "wp_astral_tome",
+        "ar_herbalist_apron",
+        "ar_starlight_robe",
+        "ac_dew_pendant",
+        "ac_iron_will_band",
+        "rl_aroma_censer"
+      ]
+    }
+  }
+}

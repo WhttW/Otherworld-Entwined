@@ -1,0 +1,162 @@
+{
+ "version": 1,
+ "note": "技能特效的唯一数据源：用哪张图、多大、多久、怎么动。图片在 game/images/vfx/（tools/import_vfx.py 生成），技能在 data/skills.json 里用 vfx / cutin 引用这里的 id，角色文件不写特效。keys 的 t 是 0~1 的进度，zoom / alpha / rot / x / y 逐帧插值；x / y 是像素偏移。",
+ "defaults": {
+  "dur": 0.6,
+  "size": 700,
+  "blend": "add",
+  "pos": [
+   0.63,
+   0.5
+  ]
+ },
+ "vfx": [
+  {
+   "id": "vfx_frost_critique",
+   "file": "vfx_frost_critique.png",
+   "desc": "冷语破防：斜向瞬切，先压小再弹开，最后放大淡出",
+   "dur": 0.62,
+   "size": 680,
+   "keys": [
+    {
+     "t": 0.0,
+     "zoom": 0.55,
+     "alpha": 0.0,
+     "rot": 0,
+     "x": -70,
+     "y": 26
+    },
+    {
+     "t": 0.18,
+     "zoom": 1.12,
+     "alpha": 1.0,
+     "rot": 0,
+     "x": 0,
+     "y": 0
+    },
+    {
+     "t": 0.5,
+     "zoom": 1.16,
+     "alpha": 1.0,
+     "rot": 0,
+     "x": 0,
+     "y": -6
+    },
+    {
+     "t": 1.0,
+     "zoom": 1.32,
+     "alpha": 0.0,
+     "rot": 0,
+     "x": 0,
+     "y": -14
+    }
+   ]
+  },
+  {
+   "id": "vfx_silent_blade",
+   "file": "vfx_silent_blade.png",
+   "desc": "静雪连斩：高速旋切连闪，边转边放大",
+   "dur": 0.72,
+   "size": 700,
+   "keys": [
+    {
+     "t": 0.0,
+     "zoom": 0.6,
+     "alpha": 0.0,
+     "rot": -18
+    },
+    {
+     "t": 0.16,
+     "zoom": 1.08,
+     "alpha": 1.0,
+     "rot": 12
+    },
+    {
+     "t": 0.38,
+     "zoom": 1.16,
+     "alpha": 0.92,
+     "rot": 28
+    },
+    {
+     "t": 1.0,
+     "zoom": 1.34,
+     "alpha": 0.0,
+     "rot": 42
+    }
+   ]
+  },
+  {
+   "id": "vfx_absolute_zero",
+   "file": "vfx_absolute_zero.png",
+   "desc": "绝对零度·断罪：冰莲自下而上爆开，收尾向上飘散",
+   "dur": 0.95,
+   "size": 880,
+   "keys": [
+    {
+     "t": 0.0,
+     "zoom": 0.4,
+     "alpha": 0.0,
+     "y": 46
+    },
+    {
+     "t": 0.18,
+     "zoom": 1.18,
+     "alpha": 1.0,
+     "y": 0
+    },
+    {
+     "t": 0.55,
+     "zoom": 1.22,
+     "alpha": 1.0,
+     "y": -6
+    },
+    {
+     "t": 1.0,
+     "zoom": 1.32,
+     "alpha": 0.0,
+     "y": -28
+    }
+   ]
+  },
+  {
+   "id": "vfx_ult_cutin",
+   "file": "vfx_ult_cutin.jpg",
+   "desc": "奥义横幅：16:9 特写从右侧高速切入，定格后向左拉出",
+   "kind": "cutin",
+   "dur": 1.35,
+   "size": 1180,
+   "blend": "normal",
+   "pos": [
+    0.5,
+    0.44
+   ],
+   "keys": [
+    {
+     "t": 0.0,
+     "zoom": 1.06,
+     "alpha": 0.0,
+     "x": 480
+    },
+    {
+     "t": 0.14,
+     "zoom": 1.0,
+     "alpha": 1.0,
+     "x": 0
+    },
+    {
+     "t": 0.68,
+     "zoom": 1.0,
+     "alpha": 1.0,
+     "x": 0
+    },
+    {
+     "t": 1.0,
+     "zoom": 1.0,
+     "alpha": 0.0,
+     "x": -420
+    }
+   ],
+   "aspect": 1.7777777777777777
+  }
+ ]
+}
